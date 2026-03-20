@@ -1,0 +1,221 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0f172a;
+  --panel: rgba(15, 23, 42, 0.90);
+  --panel-border: rgba(100, 116, 139, 0.45);
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-2: #7dd3fc;
+  --btn-bg: #1f2937;
+  --btn-border: #334155;
+}
+
+body.theme-light {
+  --bg: #f5f7fb;
+  --panel: #ffffff;
+  --panel-border: rgba(148, 163, 184, 0.35);
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-2: #0ea5e9;
+  --btn-bg: #e2e8f0;
+  --btn-border: #cbd5e1;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(140deg, var(--bg) 0%, #111827 60%, #1e293b 100%);
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  color: var(--text);
+  transition: background 0.4s ease, color 0.4s ease;
+  padding-bottom: 32px;
+}
+
+header {
+  width: min(1100px, 100%);
+  margin: 0 auto 20px;
+  padding: 14px 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-row h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart-status {
+  font-size: 0.95rem;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.23);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.cart-status strong {
+  color: var(--accent);
+}
+.theme-btn {
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--text);
+  border-radius: 999px;
+  font-weight: 600;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.theme-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+.tabs {
+  display: flex;
+  gap: 12px;
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 6px;
+  overflow: hidden;
+}
+
+.tab {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: bold;
+  border-radius: 999px;
+  padding: 10px 14px;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  transition: color 0.2s ease;
+}
+
+.tab:hover,
+.tab:focus-visible {
+  color: var(--accent);
+}
+
+.tab.active {
+  color: #fff;
+}
+
+.tab-indicator {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: calc(33.333% - 12px);
+  height: calc(100% - 12px);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 0;
+}
+
+.container {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+}
+
+.product-card {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+}
+
+.product-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.product-info {
+  padding: 14px;
+}
+
+.product-name {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.product-price {
+  color: #ef4444;
+  font-weight: 700;
+}
+
+.product-description {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.empty-msg {
+  text-align: center;
+  margin-top: 30px;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+@media (max-width: 540px) {
+  .tabs {
+    gap: 6px;
+  }
+  .tab {
+    font-size: 0.86rem;
+    padding: 9px 10px;
+  }
+  .tab-indicator {
+    width: calc(33.333% - 10px);
+    top: 5px;
+    left: 5px;
+    height: calc(100% - 10px);
+  }
+}
+
+
